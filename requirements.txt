@@ -1,0 +1,10 @@
+fastapi
+pyjwt
+sqlalchemy
+sqlmodel
+pydantic-settings
+pytest
+httpx
+uvicorn[standard]
+argon2-cffi
+email-validator
