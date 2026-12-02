@@ -10,7 +10,7 @@ COPY app ./app
 ENV DATABASE_URL=sqlite:////data/notes.db
 RUN mkdir /data
 
-RUN useradd --create-home appuser && appuser /data
+RUN useradd --create-home appuser && chown appuser /data
 USER appuser
 
 EXPOSE 8000
