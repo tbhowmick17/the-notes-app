@@ -3,7 +3,7 @@ import jwt
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 
-from app.config import settings
+from app.core.config import settings
 
 _hasher = PasswordHasher()
 _DUMMY_HASH = _hasher.hash("dummy-password-for-timing")
@@ -36,3 +36,13 @@ def create_access_token(user_id: str, email: str) -> tuple[str, int]:
     }
     token = jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)
     return token, expires_in
+
+def decode_access_token(token: str) -> str:
+    """Verify a JWT and return its subject (user id). Raises jwt.InvalidTokenError if invalid."""
+    payload = jwt.decode(
+        token,
+        settings.jwt_secret,
+        algorithms=[settings.jwt_algorithm],
+        options={"require": ["sub"]},
+    )
+    return payload["sub"]
