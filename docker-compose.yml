@@ -1,6 +1,9 @@
 services:
   api:
-    build: app
+    image: the-notes-app
+    build:
+      context: ${PWD}
+      dockerfile: ${PWD}/Dockerfile
     ports:
       - "8000:8000"
     environment:
