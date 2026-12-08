@@ -10,7 +10,9 @@ class NoteRepository:
 
     def list_for_owner(self, owner_id: str) -> list[Note]:
         return list(self.db.scalars(
-            select(Note).where(Note.owner_id == owner_id).order_by(Note.created_at.desc())
+            select(Note)
+            .where(Note.owner_id == owner_id)
+            .order_by(Note.created_at.desc(), Note.id.desc())
         ))
 
     def get_for_owner(self, note_id: int, owner_id: str) -> Note | None:

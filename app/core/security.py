@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta, timezone
 import jwt
 from argon2 import PasswordHasher
-from argon2.exceptions import VerifyMismatchError
+from argon2.exceptions import VerifyMismatchError, InvalidHashError
 
 from app.core.config import settings
 
@@ -21,7 +21,7 @@ def verify_password(password: str, hashed_password: str) -> bool:
         return False
     try:
         return _hasher.verify(hashed_password, password)
-    except VerifyMismatchError:
+    except (VerifyMismatchError, InvalidHashError):
         return False
 
 
@@ -32,7 +32,7 @@ def create_access_token(user_id: str, email: str) -> tuple[str, int]:
         "sub": user_id,
         "email": email,
         "iat": now,
-        "exp": now + timedelta(minutes=expires_in),
+        "exp": now + timedelta(seconds=expires_in),
     }
     token = jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)
     return token, expires_in
