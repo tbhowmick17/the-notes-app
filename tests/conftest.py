@@ -1,13 +1,19 @@
-"""Shared pytest fixtures. pytest loads this file automatically for every tests file."""
-import pytest
-from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from sqlalchemy.pool import StaticPool
+"""Shared pytest fixtures. pytest loads this file automatically for every test file."""
+import os
 
-from app.db.session import Base, get_db
-from app.main import app
+from tests.test_helper import SECRET
 
+os.environ["DATABASE_URL"] = "sqlite://"
+os.environ["JWT_SECRET"] = SECRET
+
+import pytest  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+from sqlalchemy import create_engine  # noqa: E402
+from sqlalchemy.orm import sessionmaker  # noqa: E402
+from sqlalchemy.pool import StaticPool  # noqa: E402
+
+from app.db.session import Base, get_db  # noqa: E402
+from app.main import app  # noqa: E402
 
 @pytest.fixture
 def client():
